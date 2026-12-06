@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="apexscan_documents" path="documents/" />
+    <files-path name="apexscan_exports" path="exports/" />
+    <files-path name="apexscan_backups" path="backups/" />
+    <files-path name="apexscan_signatures" path="signatures/" />
+    <cache-path name="apexscan_share_cache" path="share/" />
+    <cache-path name="apexscan_temp" path="temp/" />
+</paths>

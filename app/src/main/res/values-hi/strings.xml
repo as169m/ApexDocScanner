@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">ApexScan</string>
+    <string name="app_tagline">स्कैन करें. सुधारें. व्यवस्थित करें.</string>
+    <string name="app_subtitle">स्मार्ट डॉक्यूमेंट स्कैनर</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_documents">दस्तावेज़</string>
+    <string name="nav_scan">स्कैन</string>
+    <string name="nav_pdf_tools">PDF टूल्स</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">छोड़ें</string>
+    <string name="onboarding_next">आगे</string>
+    <string name="onboarding_get_started">शुरू करें</string>
+    <string name="onboarding_slide1_title">तुरंत दस्तावेज़ स्कैन करें</string>
+    <string name="onboarding_slide1_body">रियल-टाइम एज डिटेक्शन और ऑटोमैटिक पर्सपेक्टिव सुधार के साथ पेज, आईडी कार्ड, रसीदें और किताबें स्कैन करें।</string>
+    <string name="onboarding_slide2_title">सर्च करने योग्य PDF और ऑफ़लाइन OCR</string>
+    <string name="onboarding_slide2_body">अंग्रेज़ी और हिंदी में ऑफ़लाइन टेक्स्ट निकालें, दस्तावेज़ों के भीतर खोजें और प्रोफेशनल PDF बनाएं।</string>
+    <string name="onboarding_slide3_title">निजी और ऑफ़लाइन-फ़र्स्ट वॉल्ट</string>
+    <string name="onboarding_slide3_body">किसी खाते की आवश्यकता नहीं। सभी दस्तावेज़ पिन, बायोमेट्रिक लॉक और एन्क्रिप्शन के साथ आपके डिवाइस पर सुरक्षित रहते हैं।</string>
+
+    <!-- Quick Actions -->
+    <string name="action_scan_document">दस्तावेज़ स्कैन</string>
+    <string name="action_import_images">इमेज इम्पोर्ट</string>
+    <string name="action_import_pdf">PDF इम्पोर्ट</string>
+    <string name="action_id_card">आईडी कार्ड</string>
+    <string name="action_ocr">OCR टेक्स्ट</string>
+    <string name="action_merge_pdf">PDF मर्ज</string>
+    <string name="action_compress_pdf">कंप्रेस</string>
+    <string name="action_qr_scanner">QR स्कैन</string>
+    <string name="action_new_folder">नया फ़ोल्डर</string>
+
+    <!-- Scanner Guidance -->
+    <string name="guidance_align">दस्तावेज़ को फ्रेम के भीतर रखें</string>
+    <string name="guidance_move_closer">थोड़ा पास लाएं</string>
+    <string name="guidance_move_farther">थोड़ा दूर रखें</string>
+    <string name="guidance_hold_steady">स्थिर रखें</string>
+    <string name="guidance_improve_lighting">रोशनी बढ़ाएं</string>
+    <string name="guidance_reduce_glare">चमक कम करें</string>
+    <string name="guidance_avoid_shadows">छाया से बचें / फोकस सुधारें</string>
+    <string name="guidance_ready">दस्तावेज़ तैयार है</string>
+
+    <!-- Common -->
+    <string name="search_hint">दस्तावेज़, फ़ोल्डर या OCR टेक्स्ट खोजें…</string>
+    <string name="recent_documents">हाल के दस्तावेज़</string>
+    <string name="favorites">पसंदीदा</string>
+    <string name="trash">ट्रैश</string>
+    <string name="secure_vault">सुरक्षित वॉल्ट</string>
+    <string name="signatures">हस्ताक्षर</string>
+    <string name="backup_restore">बैकअप और रिस्टोर</string>
+    <string name="storage_management">स्टोरेज प्रबंधन</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="about_app">ApexScan के बारे में</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="confirm">पुष्टि करें</string>
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएं</string>
+    <string name="share">शेयर करें</string>
+    <string name="print">प्रिंट</string>
+    <string name="export">एक्सपोर्ट</string>
+    <string name="retake">फिर से लें</string>
+    <string name="retry">पुनः प्रयास</string>
+    <string name="camera_permission_title">कैमरा अनुमति आवश्यक</string>
+    <string name="camera_permission_rationale">ApexScan केवल दस्तावेज़ के किनारों का पता लगाने और ऑफ़लाइन स्कैनिंग के लिए आपके कैमरे का उपयोग करता है।</string>
+    <string name="grant_camera_permission">कैमरा अनुमति दें</string>
+    <string name="export_security_notice">नोट: ApexScan के बाहर एक्सपोर्ट की गई फ़ाइलें ऐप के वॉल्ट एन्क्रिप्शन या पिन लॉक द्वारा सुरक्षित नहीं होंगी।</string>
+</resources>

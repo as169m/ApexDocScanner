@@ -1,0 +1,6 @@
+{
+  "name": "ApexScan",
+  "description": "Smart Document Scanner — Offline-first native Android document scanner with real-time edge detection, perspective correction, enhancement filters, OCR, PDF toolkit, and encrypted local vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

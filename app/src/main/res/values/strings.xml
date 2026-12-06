@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">ApexScan</string>
+    <string name="app_tagline">Scan. Enhance. Organize.</string>
+    <string name="app_subtitle">Smart Document Scanner</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_documents">Documents</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_pdf_tools">PDF Tools</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_slide1_title">Scan Documents Instantly</string>
+    <string name="onboarding_slide1_body">Capture crisp pages, IDs, receipts, books, and whiteboards using real-time edge detection and automatic perspective correction.</string>
+    <string name="onboarding_slide2_title">Searchable PDFs &amp; On-Device OCR</string>
+    <string name="onboarding_slide2_body">Extract text offline in English and Hindi, search inside scanned pages, and export professional searchable PDFs.</string>
+    <string name="onboarding_slide3_title">Private &amp; Offline-First Vault</string>
+    <string name="onboarding_slide3_body">No account required. Documents stay on your device with optional PIN, biometric lock, and AES-GCM encrypted vault storage.</string>
+
+    <!-- Quick Actions -->
+    <string name="action_scan_document">Scan Doc</string>
+    <string name="action_import_images">Import Images</string>
+    <string name="action_import_pdf">Import PDF</string>
+    <string name="action_id_card">ID Card</string>
+    <string name="action_ocr">OCR Extract</string>
+    <string name="action_merge_pdf">Merge PDF</string>
+    <string name="action_compress_pdf">Compress</string>
+    <string name="action_qr_scanner">QR Scan</string>
+    <string name="action_new_folder">New Folder</string>
+
+    <!-- Scanner Guidance -->
+    <string name="guidance_align">Align document within frame</string>
+    <string name="guidance_move_closer">Move closer</string>
+    <string name="guidance_move_farther">Move farther away</string>
+    <string name="guidance_hold_steady">Hold steady</string>
+    <string name="guidance_improve_lighting">Improve lighting</string>
+    <string name="guidance_reduce_glare">Reduce glare</string>
+    <string name="guidance_avoid_shadows">Avoid shadows / sharpen focus</string>
+    <string name="guidance_ready">Document ready</string>
+
+    <!-- Common -->
+    <string name="search_hint">Search documents, folders, OCR text…</string>
+    <string name="recent_documents">Recent Documents</string>
+    <string name="favorites">Favorites</string>
+    <string name="trash">Trash</string>
+    <string name="secure_vault">Secure Vault</string>
+    <string name="signatures">Signatures</string>
+    <string name="backup_restore">Backup &amp; Restore</string>
+    <string name="storage_management">Storage Management</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="about_app">About ApexScan</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="share">Share</string>
+    <string name="print">Print</string>
+    <string name="export">Export</string>
+    <string name="retake">Retake</string>
+    <string name="retry">Retry</string>
+    <string name="camera_permission_title">Camera Access Needed</string>
+    <string name="camera_permission_rationale">ApexScan uses your camera solely to detect document edges and scan pages offline on your device.</string>
+    <string name="grant_camera_permission">Grant Camera Permission</string>
+    <string name="export_security_notice">Note: Files exported outside ApexScan are no longer protected by the app\'s vault encryption or PIN lock.</string>
+</resources>

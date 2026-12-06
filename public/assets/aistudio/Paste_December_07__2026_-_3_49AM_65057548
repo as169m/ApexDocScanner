@@ -1,0 +1,1396 @@
+# Build a Professional Native Android Document Scanner Application
+
+## 1. Role and project objective
+
+Act as a senior Android architect, Kotlin developer, computer vision engineer, UI/UX designer and mobile application security specialist.
+
+Build a complete, production-ready native Android document scanner application called **ApexScan – Smart Document Scanner**.
+
+The application should provide functionality comparable to leading document scanning applications such as CamScanner, Adobe Scan, Genius Scan and Microsoft Lens, while maintaining its own original design and branding.
+
+The application must allow users to capture physical documents using their smartphone camera, automatically detect document boundaries, crop unwanted backgrounds, correct perspective distortion, enhance image quality, recognize text, organize documents and export professional-quality PDF and image files.
+
+Prioritize:
+
+- Fast and accurate document detection.
+- High-quality image processing.
+- Professional and intuitive UI.
+- Offline-first functionality.
+- Privacy and data security.
+- Low memory consumption.
+- Minimal application size where practical.
+- No mandatory subscriptions or paid third-party APIs.
+- Google Play Store readiness.
+
+Do not create a simple camera application with basic cropping. Build a complete intelligent document scanning and document management platform.
+
+---
+
+## 2. Technology stack
+
+Use a fully native Android architecture.
+
+### Android development
+
+- Kotlin.
+- Jetpack Compose.
+- Material Design 3.
+- Android Studio.
+- Gradle Kotlin DSL.
+- Version Catalog for dependency management.
+- Minimum Android SDK 26.
+- Target the latest stable Android SDK supported by the development environment.
+- MVVM and Clean Architecture.
+- Kotlin Coroutines.
+- StateFlow and SharedFlow.
+- Hilt dependency injection.
+- Jetpack Navigation Compose.
+
+### Camera and computer vision
+
+- CameraX Preview.
+- CameraX ImageAnalysis.
+- CameraX ImageCapture.
+- OpenCV Android SDK.
+- Google ML Kit Document Scanner as an optional alternative scanning engine.
+- Google ML Kit Text Recognition.
+- Google ML Kit Barcode Scanning.
+- Android Bitmap and Canvas APIs.
+
+Use a custom CameraX and OpenCV scanning engine as the primary engine to provide full control over document detection, camera overlays, auto-capture and image processing.
+
+Do not depend exclusively on the ML Kit Document Scanner UI.
+
+### Local storage
+
+- Room Database.
+- Android DataStore.
+- App-specific internal storage.
+- Android Storage Access Framework.
+- Android MediaStore.
+- WorkManager for background processing.
+
+### PDF processing
+
+- Android PdfDocument for basic PDF creation.
+- A compatible PDF processing library for merging, splitting, encryption and advanced PDF operations.
+- Prefer open-source libraries with commercially compatible licenses.
+
+Review all third-party library licenses before integration. Avoid dependencies that impose unwanted commercial licensing obligations.
+
+---
+
+## 3. Application architecture
+
+Follow modular, scalable and maintainable Clean Architecture.
+
+Suggested project structure:
+
+```text
+ApexScan/
+├── app/
+├── core/
+│   ├── common/
+│   ├── designsystem/
+│   ├── database/
+│   ├── storage/
+│   ├── security/
+│   ├── camera/
+│   ├── imageprocessing/
+│   ├── documentdetection/
+│   ├── ocr/
+│   ├── pdf/
+│   └── utilities/
+├── feature/
+│   ├── onboarding/
+│   ├── home/
+│   ├── scanner/
+│   ├── crop/
+│   ├── editor/
+│   ├── documents/
+│   ├── folders/
+│   ├── search/
+│   ├── signatures/
+│   ├── pdftools/
+│   ├── backup/
+│   └── settings/
+├── domain/
+│   ├── model/
+│   ├── repository/
+│   └── usecase/
+├── data/
+│   ├── local/
+│   ├── repository/
+│   └── datasource/
+└── gradle/
+```
+
+Keep camera processing, computer vision, image editing, OCR and PDF generation independent from UI components.
+
+---
+
+## 4. Onboarding and permissions
+
+Create a modern onboarding experience explaining:
+
+- Scan documents instantly.
+- Automatically detect document edges.
+- Convert scans into searchable PDFs.
+- Organize documents securely.
+- Work without an internet connection where supported.
+
+Provide:
+
+- Skip onboarding.
+- Camera permission.
+- Optional notification permission.
+- Biometric authentication setup.
+- Dark and light theme selection.
+
+Do not require registration, login or an internet connection for core scanning functionality.
+
+Request permissions only when necessary.
+
+---
+
+## 5. Home dashboard
+
+Design a premium document management dashboard.
+
+Include:
+
+- Application logo and title.
+- Global search.
+- Recent documents.
+- Favorite documents.
+- Recently created PDFs.
+- Document folders.
+- Quick actions.
+- Storage usage.
+- Grid and list view.
+- Sort by name, date, size and page count.
+- Document thumbnails.
+- Document page count and file size.
+- Multi-select actions.
+
+Quick actions:
+
+- Scan document.
+- Import images.
+- Import PDF.
+- ID card scanner.
+- OCR text extraction.
+- Merge PDF.
+- Compress PDF.
+- QR scanner.
+- Create folder.
+
+Use a prominent floating scan button.
+
+---
+
+## 6. Intelligent document scanning engine
+
+Build a high-performance real-time document scanning engine using CameraX and OpenCV.
+
+### 6.1 Live document edge detection
+
+Continuously analyze camera preview frames and detect:
+
+- Rectangular documents.
+- Paper boundaries.
+- Four document corners.
+- Rotated documents.
+- Perspective distortion.
+- Documents placed on complex backgrounds.
+- Documents with partially visible edges.
+
+Implement an image-processing pipeline using:
+
+1. Frame acquisition.
+2. Image downsampling.
+3. Grayscale conversion.
+4. Gaussian or bilateral filtering.
+5. Adaptive thresholding where appropriate.
+6. Canny edge detection.
+7. Morphological operations.
+8. Contour detection.
+9. Polygon approximation.
+10. Quadrilateral candidate selection.
+11. Convexity validation.
+12. Area and aspect ratio validation.
+13. Corner ordering.
+14. Confidence scoring.
+15. Temporal smoothing.
+
+Do not assume that the largest contour is always the document.
+
+Use multiple validation factors to identify the best document candidate.
+
+Display a real-time polygon overlay around the detected document.
+
+Overlay states:
+
+- Yellow: document detected but unstable.
+- Green: document detected and ready to capture.
+- Red: document quality or positioning problem.
+
+Also provide text and icon feedback so that color is not the only status indicator.
+
+### 6.2 Automatic capture
+
+Automatically capture a high-resolution image when:
+
+- All four document corners are detected.
+- Document confidence exceeds a configurable threshold.
+- The document remains stable across consecutive frames.
+- Camera motion is below a configurable threshold.
+- Lighting is acceptable.
+- Image sharpness is acceptable.
+- The document occupies sufficient preview area.
+
+Implement:
+
+- Auto-capture toggle.
+- Capture stability timer.
+- Visual countdown.
+- Haptic feedback.
+- Capture cooldown.
+- Duplicate capture prevention.
+- Manual shutter button.
+- Auto-focus and exposure control.
+
+Provide intelligent guidance:
+
+- Move closer.
+- Move farther away.
+- Hold steady.
+- Improve lighting.
+- Avoid shadows.
+- Reduce glare.
+- Align document within frame.
+- Document ready.
+
+Do not auto-capture repeatedly when the same document remains in front of the camera.
+
+### 6.3 Camera controls
+
+Include:
+
+- Flash on/off/auto.
+- Torch mode.
+- Tap to focus.
+- Pinch to zoom.
+- Exposure adjustment where supported.
+- Auto/manual capture.
+- Single-page mode.
+- Multi-page mode.
+- Gallery import.
+- Scan quality selection.
+- Camera grid.
+- Capture sound and vibration settings.
+
+### 6.4 Capture quality assessment
+
+Implement quality checks for:
+
+- Motion blur.
+- Out-of-focus images.
+- Overexposure.
+- Underexposure.
+- Glare.
+- Low contrast.
+- Missing document corners.
+- Extreme perspective angles.
+- Possible finger obstruction.
+
+Use Laplacian variance or another suitable sharpness metric for blur estimation.
+
+Treat quality scores as estimates rather than guaranteed detection results.
+
+Allow users to retake or accept low-quality scans.
+
+### 6.5 Performance requirements
+
+- Analyze reduced-resolution frames.
+- Capture and process the original high-resolution image separately.
+- Use CameraX KEEP_ONLY_LATEST backpressure strategy.
+- Process frames outside the main UI thread.
+- Always close ImageProxy resources.
+- Reuse OpenCV buffers where practical.
+- Release native Mat resources correctly.
+- Handle camera rotation and coordinate transformations accurately.
+- Avoid unnecessary bitmap allocations.
+- Support low-end and mid-range Android devices.
+
+---
+
+## 7. Automatic cropping and perspective correction
+
+After capture, automatically identify the four document corners on the full-resolution image.
+
+Apply perspective correction using OpenCV:
+
+- getPerspectiveTransform.
+- warpPerspective.
+- Correct corner ordering.
+- Automatic output dimension calculation.
+- Rotation correction.
+- Document boundary trimming.
+
+Convert angled document photographs into flat, rectangular scans.
+
+### Manual crop editor
+
+Build an advanced crop editor containing:
+
+- Four independently draggable corner handles.
+- Zoomable image.
+- Magnifying preview while dragging corners.
+- Edge snapping.
+- Auto-detect corners button.
+- Full-image selection.
+- Reset crop.
+- Rotate left.
+- Rotate right.
+- Free-form crop.
+- Aspect ratio crop.
+- Undo and redo.
+- Confirm and retake.
+
+Prevent invalid or self-intersecting crop polygons.
+
+Maintain accurate coordinate mapping between displayed images and original image pixels.
+
+Preserve the original image so that users can modify the crop later without losing quality.
+
+---
+
+## 8. Advanced image enhancement editor
+
+Create a professional non-destructive image editing engine.
+
+### Automatic enhancement
+
+Provide a one-tap Magic Enhance feature that attempts to:
+
+- Improve document contrast.
+- Brighten paper backgrounds.
+- Improve text readability.
+- Reduce uneven lighting.
+- Reduce shadows.
+- Remove minor image noise.
+- Correct color balance.
+- Sharpen text.
+- Improve faded documents.
+
+### Image filters
+
+Include:
+
+1. Original.
+2. Auto Enhance.
+3. Magic Color.
+4. Document Clean.
+5. Black and White.
+6. Grayscale.
+7. High Contrast.
+8. Soft Color.
+9. White Paper.
+10. Receipt Enhance.
+11. Photo Enhance.
+12. Ink Saver.
+
+Generate filter previews using thumbnails rather than repeatedly processing full-resolution images.
+
+### Manual adjustments
+
+Provide sliders for:
+
+- Brightness.
+- Contrast.
+- Saturation.
+- Exposure.
+- Sharpness.
+- Highlights.
+- Shadows.
+- Temperature.
+- Threshold.
+- Noise reduction.
+- Background whitening.
+
+### Additional editing tools
+
+- Rotate.
+- Flip horizontally.
+- Flip vertically.
+- Deskew.
+- Re-crop.
+- Resize.
+- Remove borders.
+- Draw.
+- Eraser.
+- Highlight.
+- Add text.
+- Add shapes.
+- Add watermark.
+- Add date and time.
+- Add signature.
+- Blur sensitive information.
+- Permanent redaction.
+
+Implement undo and redo for editing operations.
+
+Store edit parameters separately from the original image whenever possible.
+
+### Object cleanup
+
+Provide manual object cleanup using masking and OpenCV inpainting for small unwanted marks or background artifacts.
+
+Support experimental removal of:
+
+- Fingers near document edges.
+- Small stains.
+- Dust.
+- Unwanted marks.
+
+Do not silently remove document text, signatures or official information.
+
+Always retain the original image.
+
+---
+
+## 9. Specialized scanning modes
+
+### Standard document mode
+
+For letters, agreements, certificates, forms and office documents.
+
+### ID card mode
+
+Support:
+
+- Aadhaar cards.
+- PAN cards.
+- Driving licenses.
+- Employee ID cards.
+- Business cards.
+- Other identification cards.
+
+Features:
+
+- Front and back scanning.
+- Card aspect ratio detection.
+- Combine both sides on a single A4 page.
+- Horizontal or vertical arrangement.
+- Custom margins.
+- Automatic alignment.
+
+### Receipt mode
+
+Optimize scanning for:
+
+- Long receipts.
+- Bills.
+- Tax invoices.
+- Expense receipts.
+- Shopping receipts.
+
+Include:
+
+- Thermal paper enhancement.
+- Long-document cropping.
+- OCR extraction.
+- Optional extraction of merchant, date, amount and tax.
+
+### Book scanning mode
+
+Include:
+
+- Two-page capture.
+- Automatic page splitting.
+- Left and right page detection.
+- Gutter shadow reduction.
+- Page ordering.
+- Experimental curved-page correction.
+
+### Whiteboard mode
+
+Include:
+
+- Perspective correction.
+- Glare reduction where possible.
+- Background whitening.
+- Marker color preservation.
+- Contrast enhancement.
+
+### Photo scanning mode
+
+Include:
+
+- Photo boundary detection.
+- Color preservation.
+- Optional restoration.
+- Dust and noise reduction.
+- Multiple photo separation where supported.
+
+### QR and barcode mode
+
+Use ML Kit Barcode Scanning.
+
+Support:
+
+- QR Code.
+- EAN.
+- UPC.
+- Code 128.
+- Code 39.
+- PDF417.
+- Data Matrix.
+- Other supported barcode formats.
+
+Allow copying, sharing and saving scan results.
+
+Do not automatically open potentially unsafe URLs.
+
+---
+
+## 10. Multi-page and batch scanning
+
+Allow users to scan multiple pages continuously.
+
+Features:
+
+- Continuous capture.
+- Page counter.
+- Thumbnail preview strip.
+- Add additional pages.
+- Import images from gallery.
+- Delete pages.
+- Replace individual pages.
+- Drag-and-drop page reordering.
+- Duplicate pages.
+- Rotate individual pages.
+- Apply filters to selected pages.
+- Apply enhancements to all pages.
+- Insert pages between existing pages.
+- Split selected pages into a new document.
+- Save as draft.
+- Resume unfinished scanning sessions.
+
+Support large documents without loading every full-resolution page into memory simultaneously.
+
+---
+
+## 11. OCR and text recognition
+
+Implement on-device OCR using Google ML Kit Text Recognition.
+
+Support available recognition models for:
+
+- English and other Latin-script languages.
+- Hindi and other supported Devanagari-script languages.
+- Chinese.
+- Japanese.
+- Korean.
+
+Provide:
+
+- Automatic text extraction.
+- Selectable recognized text.
+- Copy text.
+- Edit extracted text.
+- Share extracted text.
+- Search within scanned documents.
+- Highlight matching text.
+- Export text to TXT.
+- OCR processing for multiple pages.
+- OCR result caching.
+- Document-wide full-text search.
+
+Store OCR text blocks and bounding boxes.
+
+Generate searchable PDFs by adding an invisible text layer aligned with the scanned page.
+
+Use supported OCR models without requiring a paid cloud API.
+
+Where model downloads are necessary, clearly communicate availability and download status.
+
+### Intelligent document information extraction
+
+Optionally identify:
+
+- Names.
+- Dates.
+- Invoice numbers.
+- Phone numbers.
+- Email addresses.
+- GSTIN.
+- PAN patterns.
+- Total amounts.
+- Addresses.
+
+Treat extracted values as suggestions requiring user confirmation.
+
+---
+
+## 12. Professional PDF generation
+
+Generate high-quality PDFs from scanned images.
+
+### Paper sizes
+
+Support:
+
+- A3.
+- A4.
+- A5.
+- A6.
+- Letter.
+- Legal.
+- Original image size.
+- Custom page size.
+
+### PDF settings
+
+Include:
+
+- Portrait and landscape.
+- Automatic orientation.
+- Custom margins.
+- Fit to page.
+- Fill page.
+- Image alignment.
+- Background color.
+- Page numbering.
+- Header and footer.
+- Watermark.
+- PDF title.
+- Author.
+- Subject.
+- Keywords.
+- Creation date.
+
+### Export quality
+
+Provide:
+
+- Small file.
+- Standard quality.
+- High quality.
+- Original quality.
+- Custom resolution.
+- Custom JPEG compression.
+- Estimated file size.
+
+Allow nominal output resolutions such as 150, 200, 300 and 600 DPI where source image resolution permits.
+
+Do not claim that upscaling increases actual captured optical detail.
+
+### PDF security
+
+Include:
+
+- Password-protected PDF export.
+- Supported PDF encryption.
+- Password confirmation.
+- Optional PDF permission restrictions.
+- Secure temporary file handling.
+
+### PDF preview
+
+Before saving or sharing, show:
+
+- Page count.
+- Page thumbnails.
+- Estimated file size.
+- Document name.
+- Paper size.
+- Quality settings.
+- Orientation.
+
+---
+
+## 13. PDF toolkit
+
+Build a dedicated PDF tools section.
+
+Include:
+
+- Merge multiple PDFs.
+- Split PDF.
+- Extract selected pages.
+- Delete PDF pages.
+- Reorder pages.
+- Rotate PDF pages.
+- Compress PDF.
+- Images to PDF.
+- PDF to images.
+- Add watermark.
+- Add page numbers.
+- Password-protect PDF.
+- Unlock PDF using a valid password supplied by the user.
+- Rename PDF.
+- Duplicate PDF.
+- Print PDF.
+- View PDF metadata.
+- Share PDF.
+
+Use background processing with progress indicators and cancellation support.
+
+Never overwrite an original PDF without explicit user confirmation.
+
+---
+
+## 14. Document export formats
+
+Support:
+
+- PDF.
+- Searchable PDF.
+- JPEG.
+- PNG.
+- TXT.
+- ZIP containing scanned pages.
+- DOCX containing recognized text.
+- CSV for supported extracted tabular data.
+- XLSX as an advanced feature.
+
+For Word and Excel conversion, clearly distinguish OCR-based reconstruction from exact document layout preservation.
+
+Allow exporting:
+
+- Entire document.
+- Selected pages.
+- Individual images.
+- Extracted text only.
+
+---
+
+## 15. Signatures and annotations
+
+Create a signature management module.
+
+Allow users to:
+
+- Draw signatures using touch.
+- Import signature images.
+- Remove signature image backgrounds.
+- Save multiple signatures locally.
+- Rename signatures.
+- Resize signatures.
+- Rotate signatures.
+- Change signature color.
+- Place signatures on document pages.
+- Delete saved signatures.
+
+Additional annotation tools:
+
+- Freehand pen.
+- Highlighter.
+- Text.
+- Arrow.
+- Rectangle.
+- Circle.
+- Checkmark.
+- Date stamp.
+- Custom stamp.
+- Confidential stamp.
+- Approved stamp.
+- Paid stamp.
+
+Clearly distinguish handwritten signature annotations from cryptographic digital signatures.
+
+For permanent redaction, remove the underlying sensitive pixels and corresponding OCR text from exported documents. Do not merely cover sensitive information with a removable overlay.
+
+---
+
+## 16. Document management system
+
+Create a complete local document management system.
+
+Features:
+
+- Create folders and subfolders.
+- Rename folders.
+- Move documents.
+- Copy documents.
+- Delete documents.
+- Favorite documents.
+- Archive documents.
+- Document tags.
+- Document categories.
+- Document descriptions.
+- Document notes.
+- Recently opened documents.
+- Recently modified documents.
+- Duplicate document detection using hashes.
+- Bulk document operations.
+- Grid and list layouts.
+- Trash and restore.
+- Configurable trash retention period.
+- Permanent deletion with confirmation.
+
+Suggested default categories:
+
+- Personal.
+- Business.
+- Invoices.
+- Receipts.
+- Identity documents.
+- Certificates.
+- Agreements.
+- Education.
+- Medical.
+- Other.
+
+### Smart document naming
+
+Support configurable naming patterns:
+
+- Scan_YYYYMMDD_HHMMSS.
+- Invoice_YYYYMMDD.
+- Receipt_YYYYMMDD.
+- Document_001.
+
+Optionally suggest names based on OCR content.
+
+---
+
+## 17. Local database schema
+
+Design a normalized Room database with migrations, foreign keys and appropriate indexes.
+
+### documents
+
+- id
+- folder_id
+- name
+- description
+- document_type
+- cover_thumbnail_path
+- page_count
+- file_size
+- is_favorite
+- is_locked
+- is_archived
+- created_at
+- updated_at
+- last_opened_at
+- deleted_at
+
+### document_pages
+
+- id
+- document_id
+- page_number
+- original_image_path
+- processed_image_path
+- thumbnail_path
+- crop_coordinates
+- rotation
+- filter_type
+- enhancement_parameters
+- image_width
+- image_height
+- file_size
+- checksum
+- created_at
+- updated_at
+
+### folders
+
+- id
+- parent_id
+- name
+- color
+- icon
+- created_at
+- updated_at
+
+### ocr_results
+
+- id
+- page_id
+- recognized_text
+- language
+- bounding_boxes
+- recognition_metadata
+- created_at
+- updated_at
+
+### signatures
+
+- id
+- name
+- image_path
+- created_at
+- updated_at
+
+### annotations
+
+- id
+- page_id
+- annotation_type
+- position_data
+- style_data
+- content
+- created_at
+- updated_at
+
+### tags
+
+- id
+- name
+- color
+
+### document_tags
+
+- document_id
+- tag_id
+
+### export_history
+
+- id
+- document_id
+- export_format
+- file_path
+- file_size
+- created_at
+
+### scan_sessions
+
+- id
+- document_id
+- scan_mode
+- session_status
+- created_at
+- updated_at
+
+Use Room FTS for OCR-based full-text document searching.
+
+Store large images and PDFs in the filesystem rather than as database BLOBs.
+
+Use transactional operations and filesystem reconciliation to prevent orphaned document files.
+
+---
+
+## 18. Privacy and security
+
+Make privacy a core application feature.
+
+Implement:
+
+- Fully local document storage by default.
+- No mandatory account creation.
+- No automatic document uploads.
+- No sensitive document data in analytics.
+- App-level PIN protection.
+- Biometric authentication.
+- Optional locked document vault.
+- Android Keystore-backed encryption keys.
+- Encryption for sensitive document files.
+- Secure temporary file cleanup.
+- Optional screenshot prevention for locked documents.
+- Automatic application lock after inactivity.
+- Secure sharing through content URIs.
+- Proper FileProvider configuration.
+- Input validation for imported files.
+- Protection against malicious or oversized PDFs.
+- Safe ZIP extraction.
+- Backup encryption.
+
+Never store encryption keys or PINs in plain text.
+
+Clearly explain that exported files outside the application vault may no longer be protected by application-level security.
+
+---
+
+## 19. Backup, restore and cloud integration
+
+The application must work without a backend.
+
+Provide:
+
+- Manual local backup.
+- ZIP-based backup with manifest.
+- Password-encrypted backup.
+- Restore from backup.
+- Backup validation.
+- Backup version compatibility.
+- Duplicate handling.
+- Storage usage summary.
+- Backup progress.
+- Optional scheduled backup through WorkManager where supported.
+
+Optional integrations:
+
+- Google Drive.
+- OneDrive.
+- Dropbox.
+- Android document providers through Storage Access Framework.
+
+Cloud backup must be opt-in.
+
+Do not require cloud integration for normal scanning.
+
+---
+
+## 20. Sharing and printing
+
+Use Android native sharing mechanisms.
+
+Support:
+
+- WhatsApp.
+- Email.
+- Bluetooth.
+- Nearby sharing.
+- Google Drive.
+- Other installed applications.
+- Android Print Framework.
+
+Allow users to:
+
+- Share as PDF.
+- Share as images.
+- Share as extracted text.
+- Share selected pages.
+- Save to a selected folder.
+- Save to Downloads.
+- Print documents.
+
+Use Android scoped storage correctly.
+
+Do not request broad all-files access unless a justified feature genuinely requires it.
+
+---
+
+## 21. UI/UX design requirements
+
+Design a premium, modern application using Jetpack Compose and Material 3.
+
+### Design identity
+
+Application name: ApexScan
+
+Tagline: Scan. Enhance. Organize.
+
+Suggested color palette:
+
+- Primary: #2563EB.
+- Secondary: #7C3AED.
+- Dark background: #0B1120.
+- Dark surface: #111827.
+- Light background: #F8FAFC.
+- Success: #22C55E.
+- Warning: #F59E0B.
+- Error: #EF4444.
+
+Support:
+
+- Light theme.
+- Dark theme.
+- System theme.
+- Dynamic Material colors as an optional setting.
+- Edge-to-edge layouts.
+- Smooth animations.
+- Adaptive layouts.
+- Accessibility.
+- Large font sizes.
+- Screen reader labels.
+- Haptic feedback.
+- Loading placeholders.
+- Empty states.
+- Error states.
+- Processing indicators.
+
+### Bottom navigation
+
+- Home.
+- Documents.
+- Scan.
+- PDF Tools.
+- Settings.
+
+### Required screens
+
+1. Splash screen.
+2. Onboarding.
+3. Home dashboard.
+4. Live camera scanner.
+5. Scan mode selector.
+6. Crop editor.
+7. Image enhancement editor.
+8. Batch scanning screen.
+9. Document preview.
+10. PDF export settings.
+11. Documents list.
+12. Folder management.
+13. Global search.
+14. OCR text viewer.
+15. Signature manager.
+16. PDF tools dashboard.
+17. PDF viewer.
+18. Favorites.
+19. Trash.
+20. Secure vault.
+21. Backup and restore.
+22. Settings.
+23. Storage management.
+24. Privacy policy.
+25. About application.
+
+Create reusable Compose components instead of duplicating UI code.
+
+---
+
+## 22. Settings
+
+Include configurable settings for:
+
+- Default scan mode.
+- Auto-capture.
+- Auto-crop.
+- Auto-enhancement.
+- Default image filter.
+- Default PDF paper size.
+- Default PDF quality.
+- Default document naming.
+- OCR language.
+- Camera shutter sound.
+- Vibration.
+- Flash preference.
+- Theme.
+- Application language.
+- Biometric lock.
+- Auto-lock duration.
+- Trash retention.
+- Backup preferences.
+- Storage location.
+- Clear temporary files.
+- Manage downloaded OCR models.
+- Reset preferences.
+
+Support English and Hindi initially, with localization-ready string resources.
+
+---
+
+## 23. Error handling
+
+Handle:
+
+- Camera permission denied.
+- Camera unavailable.
+- Camera initialization failure.
+- Document not detected.
+- Invalid crop coordinates.
+- Low device storage.
+- Corrupted image.
+- Corrupted PDF.
+- Unsupported file format.
+- Incorrect PDF password.
+- OCR model unavailable.
+- OCR failure.
+- PDF generation failure.
+- Export failure.
+- Backup corruption.
+- Application interruption during scanning.
+- Device rotation.
+- Android process death.
+- Out-of-memory conditions.
+
+Preserve scanning sessions where possible.
+
+Provide actionable error messages and retry options.
+
+---
+
+## 24. Testing requirements
+
+Implement:
+
+- Unit tests.
+- Repository tests.
+- Room migration tests.
+- Image-processing tests.
+- Document corner detection tests.
+- Perspective correction tests.
+- OCR integration tests.
+- PDF generation tests.
+- PDF encryption tests.
+- Compose UI tests.
+- Backup and restore tests.
+- Camera lifecycle tests.
+- Performance tests.
+- Security tests.
+
+Test document scanning under:
+
+- Bright sunlight.
+- Low light.
+- Dark backgrounds.
+- White backgrounds.
+- Complex backgrounds.
+- Rotated documents.
+- Angled documents.
+- Wrinkled paper.
+- Reflective ID cards.
+- Long receipts.
+- Partially visible documents.
+- Multi-page documents.
+
+Use synthetic and non-sensitive sample documents for testing.
+
+---
+
+## 25. Implementation phases
+
+### Phase 1 – Project foundation
+
+- Android project setup.
+- Gradle configuration.
+- Clean Architecture.
+- Hilt.
+- Room.
+- Navigation.
+- Design system.
+- Home dashboard.
+- Settings.
+
+### Phase 2 – Core scanning engine
+
+- CameraX integration.
+- OpenCV integration.
+- Real-time document edge detection.
+- Corner overlay.
+- Automatic capture.
+- Manual capture.
+- Quality assessment.
+- Perspective correction.
+- Manual crop editor.
+
+### Phase 3 – Image processing
+
+- Automatic enhancement.
+- Filters.
+- Manual adjustments.
+- Rotation.
+- Non-destructive editing.
+- Undo and redo.
+
+### Phase 4 – Document management
+
+- Multi-page scanning.
+- Document persistence.
+- Folder management.
+- Search.
+- Favorites.
+- Trash.
+- Draft recovery.
+
+### Phase 5 – PDF generation
+
+- PDF export.
+- Paper sizes.
+- Compression.
+- PDF preview.
+- Sharing.
+- Printing.
+
+### Phase 6 – OCR
+
+- Text recognition.
+- OCR viewer.
+- Searchable PDFs.
+- Full-text search.
+- Text export.
+
+### Phase 7 – Advanced features
+
+- ID card mode.
+- Receipt mode.
+- Book mode.
+- Signatures.
+- Annotations.
+- PDF toolkit.
+- Secure vault.
+
+### Phase 8 – Backup and optimization
+
+- Backup and restore.
+- Optional cloud integration.
+- Memory optimization.
+- Battery optimization.
+- Security review.
+- Accessibility.
+- Performance testing.
+
+### Phase 9 – Production release
+
+- Application icon.
+- Adaptive icon.
+- Splash screen.
+- Release signing documentation.
+- ProGuard/R8 configuration.
+- Android App Bundle generation.
+- Privacy policy.
+- Play Store Data Safety guidance.
+- Release checklist.
+
+---
+
+## 26. Development instructions for the coding agent
+
+Before writing code:
+
+1. Review the complete specification.
+2. Inspect the existing repository if one exists.
+3. Identify compatible stable dependency versions.
+4. Verify library licensing.
+5. Create a detailed implementation plan.
+6. Define the project architecture.
+7. Identify technically difficult features and their limitations.
+8. Establish acceptance criteria for each module.
+
+During implementation:
+
+- Generate complete working source files.
+- Do not provide pseudocode for core functionality.
+- Do not leave placeholder implementations for completed features.
+- Do not use fake document detection.
+- Do not simulate OCR results.
+- Do not hardcode sample document data in production screens.
+- Do not block the main UI thread with image processing.
+- Do not introduce unnecessary paid services.
+- Use actual Android APIs and compatible dependencies.
+- Build and test after every major implementation phase.
+- Resolve compilation errors before proceeding.
+- Document known limitations.
+- Preserve working features when adding new modules.
+
+Maintain the following documentation:
+
+- README.md.
+- ARCHITECTURE.md.
+- DATABASE_SCHEMA.md.
+- IMPLEMENTATION_PLAN.md.
+- PROGRESS.md.
+- TESTING.md.
+- SECURITY.md.
+- THIRD_PARTY_LICENSES.md.
+- RELEASE_CHECKLIST.md.
+
+For every implementation phase, report:
+
+- Files created.
+- Files modified.
+- Features completed.
+- Tests executed.
+- Build status.
+- Known issues.
+- Remaining tasks.
+
+The final deliverable must be a functional, buildable native Android document scanner application, not merely a UI prototype.
+
+Start with the architecture, dependency selection, database design and implementation roadmap. Then implement the project phase by phase, prioritizing a reliable document scanning engine before advanced features.
